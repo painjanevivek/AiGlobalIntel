@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --agip-bg: #0b0a14;
+  --agip-surface: #12101f;
+  --agip-panel: #171430;
+  --agip-border: rgba(168, 130, 255, 0.08);
+  --agip-primary: #a855f7;
+  --agip-violet: #8b5cf6;
+  --agip-cyan: #22d3ee;
+  --agip-amber: #fbbf24;
+  --agip-red: #ef4444;
+  --agip-green: #34d399;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--agip-bg);
+  color: #e2e8f0;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Custom scrollbar — purple tint */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(11, 10, 20, 0.6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.2);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.4);
+}
+
+/* MapLibre GL overrides — dark tactical purple */
+.maplibregl-canvas {
+  outline: none;
+}
+
+.maplibregl-ctrl-group {
+  background: #171430 !important;
+  border: 1px solid rgba(168, 130, 255, 0.12) !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4) !important;
+}
+
+.maplibregl-ctrl-group button {
+  background: transparent !important;
+  color: #a78bfa !important;
+}
+
+.maplibregl-ctrl-group button:hover {
+  background: rgba(168, 85, 247, 0.1) !important;
+}
+
+.maplibregl-ctrl-group button+button {
+  border-top: 1px solid rgba(168, 130, 255, 0.08) !important;
+}
+
+.maplibregl-ctrl-group button span {
+  filter: invert(1) hue-rotate(60deg);
+}
+
+.maplibregl-popup-content {
+  background: linear-gradient(135deg, #171430 0%, #1a1040 100%) !important;
+  color: #e2e8f0 !important;
+  border: 1px solid rgba(168, 85, 247, 0.25) !important;
+  border-radius: 10px !important;
+  padding: 14px !important;
+  font-family: 'Inter', sans-serif !important;
+  box-shadow: 0 0 30px rgba(168, 85, 247, 0.15), 0 8px 32px rgba(0, 0, 0, 0.5) !important;
+}
+
+.maplibregl-popup-tip {
+  border-top-color: rgba(168, 85, 247, 0.25) !important;
+}
+
+.maplibregl-popup-close-button {
+  color: #a78bfa !important;
+  font-size: 18px !important;
+  right: 6px !important;
+  top: 4px !important;
+}
+
+.maplibregl-popup-close-button:hover {
+  color: #e879f9 !important;
+}
+
+/* Country hover tooltip */
+.country-tooltip {
+  background: linear-gradient(135deg, #171430ee 0%, #1a1040ee 100%);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+  border-radius: 8px;
+  padding: 10px 14px;
+  box-shadow: 0 0 25px rgba(168, 85, 247, 0.2), 0 8px 24px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  font-family: 'Inter', sans-serif;
+  color: #e2e8f0;
+}
+
+/* Glassmorphism panel utility — purple tint */
+@layer components {
+  .glass-panel {
+    @apply backdrop-blur-xl border rounded-lg;
+    background: rgba(23, 20, 48, 0.75);
+    border-color: rgba(168, 130, 255, 0.08);
+  }
+
+  .glass-panel-bright {
+    @apply backdrop-blur-xl border rounded-lg;
+    background: rgba(23, 20, 48, 0.9);
+    border-color: rgba(168, 130, 255, 0.18);
+  }
+
+  .neon-text-purple {
+    color: var(--agip-primary);
+    text-shadow: 0 0 12px rgba(168, 85, 247, 0.4), 0 0 40px rgba(168, 85, 247, 0.1);
+  }
+
+  .neon-text-violet {
+    color: var(--agip-violet);
+    text-shadow: 0 0 12px rgba(139, 92, 246, 0.4);
+  }
+
+  .neon-text-cyan {
+    color: var(--agip-cyan);
+    text-shadow: 0 0 10px rgba(34, 211, 238, 0.3);
+  }
+
+  .neon-text-red {
+    color: var(--agip-red);
+    text-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+  }
+
+  .neon-text-amber {
+    color: var(--agip-amber);
+    text-shadow: 0 0 10px rgba(251, 191, 36, 0.3);
+  }
+
+  .neon-text-green {
+    color: var(--agip-green);
+    text-shadow: 0 0 10px rgba(52, 211, 153, 0.3);
+  }
+
+  .status-indicator {
+    @apply w-2 h-2 rounded-full animate-pulse-glow;
+  }
+}
+
+/* Scan line effect — purple */
+.scan-line::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.2), transparent);
+  animation: scan-line 4s linear infinite;
+  pointer-events: none;
+}
+
+/* Marker pulse animation */
+@keyframes marker-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.5);
+    opacity: 0.5;
+  }
+
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.marker-pulse {
+  animation: marker-pulse 2s ease-out infinite;
+}
+
+/* Radar HUD overlay */
+.radar-hud {
+  position: absolute;
+  pointer-events: none;
+  border: 1px solid rgba(168, 85, 247, 0.06);
+  border-radius: 50%;
+}
+
+/* Globe atmospheric glow */
+.globe-atmosphere {
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at center,
+      rgba(168, 85, 247, 0.03) 0%,
+      rgba(139, 92, 246, 0.02) 50%,
+      transparent 70%);
+  pointer-events: none;
+}

@@ -1,0 +1,2 @@
+# JOURNAL
+Project initialized.
